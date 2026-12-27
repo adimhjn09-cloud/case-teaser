@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3:07</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle,#2a1822,#08060a 70%) #08060a;color:#eee6da;font:17px/1.7 "Courier New",monospace;text-align:center}
+main{width:100%;max-width:360px}
+#clock{font-size:64px;color:#e0525f;animation:f 3s infinite}
+#txt{white-space:pre-line;min-height:270px;margin:20px 0}
+button{font:inherit;padding:12px 28px;border:1px solid #d6ad55;border-radius:10px;background:none;color:#d6ad55}
+button[hidden]{display:none}
+@keyframes f{0%,90%,96%,100%{opacity:1}93%{opacity:.15}}
+</style>
+</head>
+<body>
+<main>
+<div id="clock">3:07</div>
+<p id="txt" aria-live="polite"></p>
+<button id="b" hidden>Kya hai ye? 👀</button>
+</main>
+<script>
+const txt=document.getElementById("txt"),b=document.getElementById("b");
+function type(s,done){const a=Array.from(s);let i=0;txt.textContent="";b.hidden=true;
+ const k=setInterval(()=>{txt.textContent=a.slice(0,++i).join("");if(i>=a.length){clearInterval(k);done&&done()}},55)}
+type("Adv. Vidhi,\n\nek file aapka intezaar kar rahi hai.\n\nKisne bheji, mat poochhiye.\nKya hai, abhi nahi bataya jaayega.",()=>b.hidden=false);
+b.onclick=()=>type("Objection overruled. 🤫\n\nBas itna yaad rakhiye:\ndarwaza andar se band tha…\n\nTareekh jaldi milegi.");
+</script>
+</body>
+</html>
